@@ -1,25 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import GuestPage from "./components/GuestPage";
+import UserPage from "./components/UserPage";
+import LoginLogoutButtons from "./components/LoginLogoutButtons";
 
-function App() {
+const App = () => {
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  const handleLogin = () => setLoggedIn(true);
+  const handleLogout = () => setLoggedIn(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={containerStyle}>
+      <LoginLogoutButtons loggedIn={loggedIn} onLogin={handleLogin} onLogout={handleLogout} />
+      {loggedIn ? <UserPage /> : <GuestPage />}
     </div>
   );
-}
+};
+
+const containerStyle = {
+  maxWidth: 700,
+  margin: "40px auto",
+  padding: 24,
+  fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+  boxShadow: "0 4px 15px rgba(0,0,0,0.1)",
+  borderRadius: "10px",
+  backgroundColor: "#fff",
+};
 
 export default App;
